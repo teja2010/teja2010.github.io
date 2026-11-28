@@ -1,7 +1,7 @@
 [book]
 authors = ["Tanikella Tejaswi"]
 language = "en"
-src = "src"
+src = "notes"
 title = "teja's notes"
 
 [output.html]
