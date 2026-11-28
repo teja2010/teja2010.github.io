@@ -1,10 +1,10 @@
-name: Deploy mdBook to GitHub Pages
+name: Build and deploy site
 
 on:
-  # Runs on pushes to main branch
+  # Build on pushes to main and to the feature branch. Only main deploys.
   push:
-    branches: ["main"]
-  
+    branches: ["main", "feat/hugo-blog"]
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -24,18 +24,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
       - name: Setup mdBook
         uses: peaceiris/actions-mdbook@v2
         with:
-          mdbook-version: 'latest'
-      - name: Build book
-        run: mdbook build
+          mdbook-version: '0.5.4'
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.170.1'
+          extended: true
+      - name: Build site
+        run: ./build.sh
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./book
+          path: ./public
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
