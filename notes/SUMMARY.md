@@ -31,6 +31,7 @@
 	- [CSE 222a, Notes](./M/1_CSE222a_Notes.md)
 	- [Cache Side Channel Attacks](./M/2_Cache_Side_Channel_Attacks.md)
 	- [Memory Models](./M/3_Memory_Models.md)
+	- [Machine Learning Systems](./M/4_ML_Sys_Course_Notes.md)
 
 - [P.Papers](./P_Papers.md)
 	- [ML Sys](./P/1_ML_sys.md)
