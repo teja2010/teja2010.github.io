@@ -13,6 +13,8 @@ enableRobotsTXT = false
 
 # Bearblog-style URLs only. The theme's example uses "/:slug/" for posts,
 # which can collide with /notes/ and /projects/. Posts live under /blog/.
+# content/README.md is notes for the repo owner; keep it out of the site.
+ignoreFiles = ["README\\.md$"]
 disableKinds = ["taxonomy"]
 ignoreErrors = ["error-disable-taxonomy"]
 
