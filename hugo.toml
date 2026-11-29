@@ -1,0 +1,47 @@
+# Hugo config for the home page, blog, and project notes.
+# The mdBook notes are built separately and copied to public/notes/ by build.sh.
+
+baseURL = "https://teja2010.github.io/"
+theme = "hugo-bearblog"
+title = "teja's notes"
+author = "Tanikella Tejaswi"
+copyright = "Copyright © Tanikella Tejaswi"
+locale = "en-US"
+
+# Robots.txt is deferred (see PLAN.md, section 6).
+enableRobotsTXT = false
+
+# Bearblog-style URLs only. The theme's example uses "/:slug/" for posts,
+# which can collide with /notes/ and /projects/. Posts live under /blog/.
+disableKinds = ["taxonomy"]
+ignoreErrors = ["error-disable-taxonomy"]
+
+[permalinks]
+  blog = "/blog/:slug/"
+
+[params]
+  description = "Notes, blog posts, and project notes."
+  dateFormat = "2006-01-02"
+
+# Header links. The theme's nav.html renders .Site.Menus.main.
+[[menus.main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 10
+
+[[menus.main]]
+  name = "Notes"
+  url = "/notes/"
+  weight = 20
+
+[[menus.main]]
+  name = "Projects"
+  url = "/projects/"
+  weight = 30
+
+[markup]
+  [markup.highlight]
+    style = "friendly"
+    lineNos = true
+    lineNumbersInTable = false
+    codeFences = true
