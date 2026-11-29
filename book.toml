@@ -5,7 +5,7 @@ src = "notes"
 title = "teja's notes"
 
 [output.html]
-default-theme = "auto"
+default-theme = "Light"
 mathjax-support = true
 no-section-label = true
 
